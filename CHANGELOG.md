@@ -5,6 +5,13 @@ on [Keep a CHANGELOG](http://keepachangelog.com/). This project adheres to
 
 ## [Unreleased]
 
+## [25.104.3] - 2026-11-30
+### Fixed
+- The coveralls plugin's `jakarta.xml.bind-api` dependency used `jaxb.version` (2.3.1), the version of the old
+  `javax.xml.bind:jaxb-api`. `jakarta.xml.bind-api` has no 2.3.1, so any build running `coveralls:report` failed to
+  resolve the plugin. It now has its own property, `plugins.coveralls.jakarta.xml.bind-api.version` (2.3.3).
+  `jaxb.version` is unchanged, as `maven-common-bom` uses it for `javax.xml.bind:jaxb-api`
+
 ## [25.104.2] - 2026-09-25
 ### Security
 - Updated `postgresql.driver.version` 42.7.7 → 42.7.13, fixing
